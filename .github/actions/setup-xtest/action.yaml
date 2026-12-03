@@ -1,0 +1,35 @@
+name: Setup xtest
+description: Install and cache the xtest binary on the current runner, and adds it to HOME path.
+inputs:
+  xtest_version:
+    description: xtest version to install
+    default: v0.3.9
+runs:
+  using: composite
+  steps:
+    - name: Install oras
+      uses: oras-project/setup-oras@v2
+
+    - name: Add local bin to PATH
+      shell: bash
+      run: |
+        mkdir -p "$HOME/.local/bin"
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+    - name: Cache xtest binary
+      id: cache-xtest-binary
+      uses: actions/cache@v6
+      with:
+        path: ~/.local/bin/xtest
+        key: xtest-binary-${{ runner.os }}-${{ runner.arch }}-${{ inputs.xtest_version }}
+
+    - name: Install xtest
+      if: steps.cache-xtest-binary.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        XTEST_VERSION: ${{ inputs.xtest_version }}
+      run: |
+        TMP="$(mktemp -d)"
+        trap 'rm -rf "$TMP"' EXIT
+        oras pull "ghcr.io/sn-atmos/xtest_linux_x86_64:$XTEST_VERSION" -o "$TMP"
+        install -m 0755 "$TMP/xtest" "$HOME/.local/bin/xtest"
