@@ -1,0 +1,29 @@
+---
+name: Snapshot Validate
+on:
+  workflow_call:
+    inputs:
+      xtest_version:
+        type: string
+        default: v0.3.9
+      crossplane_version:
+        type: string
+        default: v2.4.2
+
+jobs:
+  snapshot-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Crossplane project
+        uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
+        with:
+          xtest_version: ${{ inputs.xtest_version }}
+          crossplane_version: ${{ inputs.crossplane_version }}
+
+      - name: Validate
+        run: make validate
