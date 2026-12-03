@@ -1,4 +1,3 @@
----
 name: Snapshot Test
 on:
   workflow_call:
@@ -9,101 +8,26 @@ on:
       crossplane_version:
         type: string
         default: v2.4.2
+      languages:
+        type: string
+        default: ""
+  push: {}
 
 jobs:
   snapshot-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v7
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Crossplane project
+        uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@setup-crossplane-project
         with:
-          fetch-depth: 0
+          xtest_version: ${{ inputs.xtest_version }}
+          crossplane_version: ${{ inputs.crossplane_version }}
+          languages: ${{ inputs.languages }}
 
-      - name: Install deps
-        run: >
-          sudo apt-get update
-          && sudo apt-get install -y --no-install-recommends
-          ca-certificates
-          curl
-          make
-          && sudo rm -rf /var/lib/apt/lists/*
-
-      - name: Install oras
-        uses: oras-project/setup-oras@v2
-
-      - name: Add local bin to PATH
-        run: |
-          mkdir -p "$HOME/.local/bin"
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - name: Cache xtest binary
-        id: cache-xtest-binary
-        uses: actions/cache@v6
-        with:
-          path: ~/.local/bin/xtest
-          key: xtest-binary-${{ inputs.xtest_version }}
-
-      - name: Install xtest
-        if: steps.cache-xtest-binary.outputs.cache-hit != 'true'
-        run: |
-          TMP="$(mktemp -d)"
-          oras pull ghcr.io/sn-atmos/xtest_linux_x86_64:${{ inputs.xtest_version }} -o "$TMP"
-          cp "$TMP/xtest" "$HOME/.local/bin/xtest"
-          chmod +x "$HOME/.local/bin/xtest"
-          rm -rf "$TMP"
-
-      - name: Cache Crossplane binary
-        id: cache-crossplane-binary
-        uses: actions/cache@v6
-        with:
-          path: ~/.local/bin/crossplane-bin
-          key: crossplane-binary-${{ inputs.crossplane_version }}
-
-      - name: Install Crossplane binary
-        if: steps.cache-crossplane-binary.outputs.cache-hit != 'true'
-        run: >
-          curl -sSfo "$HOME/.local/bin/crossplane-bin"
-          https://releases.crossplane.io/stable/${{ inputs.crossplane_version }}/bin/linux_amd64/crossplane
-          && chmod +x "$HOME/.local/bin/crossplane-bin"
-
-      - name: Cache crossplane package schemas
-        uses: actions/cache@v6
-        with:
-          path: ~/.crossplane/cache
-          key: crossplane-${{ inputs.crossplane_version }}
-
-      - name: Cache crossplane
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/crossplane
-          key: crossplane-xdg-${{ inputs.crossplane_version }}
-
-      - name: Cache xtest
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/xtest
-          key: xtest-${{ inputs.xtest_version }}
-
-      - name: Cache Go build and module cache
-        uses: actions/cache@v6
-        with:
-          path: |
-            ~/.cache/go-build
-            ~/go/pkg/mod
-          key: go-${{ github.run_id }}
-          restore-keys: go-
-
-      - name: Cache schemas
-        uses: actions/cache@v6
-        with:
-          path: schemas
-          key: schemas-crossplane-${{ inputs.crossplane_version }}-xtest-${{ inputs.xtest_version }}
-
-      - name: Test
-        run: |
-          make test
-
-      - name: Validate
-        continue-on-error: true
-        run: |
-          make validate
+      - name: Run snapshot tests
+        run: make test
