@@ -1,5 +1,5 @@
 name: Setup xtest
-description: Install and cache the xtest binary on the current runner
+description: Install and cache the xtest binary on the current runner, and adds it to HOME path.
 inputs:
   xtest_version:
     description: xtest version to install
