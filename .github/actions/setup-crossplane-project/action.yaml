@@ -1,0 +1,81 @@
+name: Setup Crossplane project
+description: This action installs Crossplane and xtest CLI's, and sets up project and language caches.
+inputs:
+  xtest_version:
+    description: xtest version to install
+    default: v0.3.9
+  crossplane_version:
+    description: Crossplane version to install
+    default: v2.4.2
+  languages:
+    description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Setup Go
+      if: contains(format(',{0},', inputs.languages), ',go,')
+      uses: actions/setup-go@v7
+      with:
+        go-version: stable
+        cache: true
+        cache-dependency-path: "**/go.mod"
+
+    - name: Install deps
+      shell: bash
+      run: >
+        sudo apt-get update
+        && sudo apt-get install -y --no-install-recommends
+        ca-certificates curl make
+
+    - name: Install Crossplane CLI
+      uses: crossplane-contrib/setup-crossplane-action@98ad41f49e3de6a92151af4986d247a8168a68f4 # v0.2.0
+      with:
+        version: ${{ inputs.crossplane_version }}
+
+    - name: Install xtest
+      uses: sn-atmos/github-workflows/.github/actions/setup-xtest@main
+      with:
+        xtest_version: ${{ inputs.xtest_version }}
+
+    # Snapshot tests require the server binary as well as the Crossplane CLI.
+    - name: Cache Crossplane Server binary
+      id: cache-crossplane-binary
+      uses: actions/cache@v6
+      with:
+        path: ~/.local/bin/crossplane-bin
+        key: crossplane-binary-${{ inputs.crossplane_version }}
+
+    - name: Install Crossplane Server binary
+      if: steps.cache-crossplane-binary.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        CROSSPLANE_VERSION: ${{ inputs.crossplane_version }}
+      run: |
+        curl -fsSLo "$HOME/.local/bin/crossplane-bin" \
+          "https://releases.crossplane.io/stable/$CROSSPLANE_VERSION/bin/linux_amd64/crossplane"
+        chmod +x "$HOME/.local/bin/crossplane-bin"
+
+    - name: Cache crossplane package schemas
+      uses: actions/cache@v6
+      with:
+        path: ~/.crossplane/cache
+        key: crossplane-${{ inputs.crossplane_version }}
+
+    - name: Cache crossplane
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/crossplane
+        key: crossplane-xdg-${{ inputs.crossplane_version }}
+
+    - name: Cache xtest
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/xtest
+        key: xtest-${{ inputs.xtest_version }}
+
+    - name: Cache schemas
+      uses: actions/cache@v6
+      with:
+        path: schemas
+        key: schemas-crossplane-${{ inputs.crossplane_version }}-xtest-${{ inputs.xtest_version }}
