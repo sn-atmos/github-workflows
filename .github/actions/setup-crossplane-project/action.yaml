@@ -2,11 +2,14 @@ name: Setup Crossplane project
 description: This action installs Crossplane and xtest CLI's, and sets up project and language caches.
 inputs:
   xtest_version:
-    description: xtest version to install
+    description: xtest version to install.
     default: v0.3.9
   crossplane_version:
-    description: Crossplane version to install
-    default: v2.4.2
+    description: Crossplane CLI version to install.
+    default: v2.5.0
+  crossplane_server_version:
+    description: Crossplane server version to install.
+    default: v2.5.0
   languages:
     description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')
     default: ""
@@ -44,7 +47,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ~/.local/bin/crossplane-bin
-        key: crossplane-binary-${{ inputs.crossplane_version }}
+        key: crossplane-binary-${{ inputs.crossplane_server_version }}
 
     - name: Install Crossplane Server binary
       if: steps.cache-crossplane-binary.outputs.cache-hit != 'true'
