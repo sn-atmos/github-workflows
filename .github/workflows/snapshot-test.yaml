@@ -6,11 +6,9 @@ on:
       xtest_version:
         description: xtest version to install for snapshot tests
         type: string
-        default: v0.3.9
       crossplane_version:
         description: Crossplane version to install
         type: string
-        default: v2.4.2
       languages:
         description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')
         type: string
