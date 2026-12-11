@@ -18,6 +18,7 @@ on:
       languages:
         description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')
         type: string
+        default: "go"
   push: {}
 
 jobs:
