@@ -53,7 +53,7 @@ runs:
       if: steps.cache-crossplane-binary.outputs.cache-hit != 'true'
       shell: bash
       env:
-        CROSSPLANE_VERSION: ${{ inputs.crossplane_version }}
+        CROSSPLANE_VERSION: ${{ inputs.crossplane_server_version }}
       run: |
         curl -fsSLo "$HOME/.local/bin/crossplane-bin" \
           "https://releases.crossplane.io/stable/$CROSSPLANE_VERSION/bin/linux_amd64/crossplane"
