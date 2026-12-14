@@ -13,6 +13,8 @@ jobs:
 
       - name: Setup Crossplane project
         uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
+        with:
+          languages: go
 
       - name: Validate
         run: make validate
