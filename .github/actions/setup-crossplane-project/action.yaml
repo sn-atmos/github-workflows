@@ -56,22 +56,30 @@ runs:
       uses: actions/cache@v6
       with:
         path: ~/.crossplane/cache
-        key: crossplane-${{ inputs.crossplane_version }}
+        key: crossplane-${{ inputs.crossplane_version }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        restore-keys: |
+          crossplane-${{ inputs.crossplane_version }}-
 
     - name: Cache crossplane
       uses: actions/cache@v6
       with:
         path: ~/.cache/crossplane
-        key: crossplane-xdg-${{ inputs.crossplane_version }}
+        key: crossplane-xdg-${{ inputs.crossplane_version }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        restore-keys: |
+          crossplane-xdg-${{ inputs.crossplane_version }}-
 
     - name: Cache xtest
       uses: actions/cache@v6
       with:
         path: ~/.cache/xtest
-        key: xtest-${{ inputs.xtest_version }}
+        key: xtest-${{ inputs.xtest_version }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        restore-keys: |
+          xtest-${{ inputs.xtest_version }}-
 
     - name: Cache schemas
       uses: actions/cache@v6
       with:
         path: schemas
-        key: schemas-crossplane-${{ inputs.crossplane_version }}-xtest-${{ inputs.xtest_version }}
+        key: schemas-crossplane-${{ inputs.crossplane_version }}-xtest-${{ inputs.xtest_version }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        restore-keys: |
+          schemas-crossplane-${{ inputs.crossplane_version }}-xtest-${{ inputs.xtest_version }}-
