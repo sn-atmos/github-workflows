@@ -24,13 +24,6 @@ runs:
         cache: true
         cache-dependency-path: "**/go.mod"
 
-    - name: Install deps
-      shell: bash
-      run: >
-        sudo apt-get update
-        && sudo apt-get install -y --no-install-recommends
-        ca-certificates curl make
-
     - name: Install Crossplane CLI
       uses: crossplane-contrib/setup-crossplane-action@98ad41f49e3de6a92151af4986d247a8168a68f4 # v0.2.0
       with:
