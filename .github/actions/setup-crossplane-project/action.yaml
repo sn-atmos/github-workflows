@@ -3,10 +3,10 @@ description: This action installs Crossplane and sets up project and language ca
 inputs:
   crossplane_version:
     description: Crossplane CLI version to install.
-    default: stable
+    default: current
   crossplane_server_version:
     description: Crossplane server version to install.
-    default: stable
+    default: current
   languages:
     description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')
     default: ""
