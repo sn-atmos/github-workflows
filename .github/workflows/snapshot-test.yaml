@@ -27,7 +27,7 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Setup Crossplane project
         uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
