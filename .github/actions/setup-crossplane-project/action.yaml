@@ -13,6 +13,12 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Add local bin to PATH
+      shell: bash
+      run: |
+        mkdir -p "$HOME/.local/bin"
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
     - name: Setup Go
       if: contains(format(',{0},', inputs.languages), ',go,')
       uses: actions/setup-go@v7
