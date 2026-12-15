@@ -16,5 +16,8 @@ jobs:
         with:
           languages: go
 
+      - name: Setup xtest
+        uses: sn-atmos/github-workflows/.github/actions/setup-xtest@main
+
       - name: Validate
         run: make validate
