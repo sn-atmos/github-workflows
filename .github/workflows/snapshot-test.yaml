@@ -29,13 +29,17 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Set up Crossplane project
+      - name: Setup Crossplane project
         uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
         with:
-          xtest_version: ${{ inputs.xtest_version }}
           crossplane_version: ${{ inputs.crossplane_version }}
           crossplane_server_version: ${{ inputs.crossplane_server_version }}
           languages: ${{ inputs.languages }}
+
+      - name: Setup xtest
+        uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
+        with:
+          xtest_version: ${{ inputs.xtest_version }}
 
       - name: Run snapshot tests
         run: make test
