@@ -33,3 +33,11 @@ runs:
         trap 'rm -rf "$TMP"' EXIT
         oras pull "ghcr.io/sn-atmos/xtest_linux_x86_64:$XTEST_VERSION" -o "$TMP"
         install -m 0755 "$TMP/xtest" "$HOME/.local/bin/xtest"
+
+    - name: Cache xtest data (schemas, provider/function packages)
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/xtest
+        key: xtest-${{ inputs.xtest_version }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.job }}
+        restore-keys: |
+          xtest-${{ inputs.xtest_version }}-
