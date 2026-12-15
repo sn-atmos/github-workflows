@@ -37,7 +37,7 @@ jobs:
           languages: ${{ inputs.languages }}
 
       - name: Setup xtest
-        uses: sn-atmos/github-workflows/.github/actions/setup-crossplane-project@main
+        uses: sn-atmos/github-workflows/.github/actions/setup-xtest@main
         with:
           xtest_version: ${{ inputs.xtest_version }}
 
