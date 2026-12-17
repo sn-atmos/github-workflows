@@ -6,7 +6,7 @@ on:
       xtest_version:
         description: xtest version to install for snapshot tests.
         type: string
-        default: v0.3.11
+        default: v0.3.12
       crossplane_version:
         description: Crossplane CLI version to install.
         type: string
