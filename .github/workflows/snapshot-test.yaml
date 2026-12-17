@@ -10,10 +10,12 @@ on:
       crossplane_version:
         description: Crossplane CLI version to install.
         type: string
+        # renovate: datasource=github-releases depName=crossplane/crossplane
         default: v2.5.1
       crossplane_server_version:
         description: Crossplane server binary version to install.
         type: string
+        # renovate: datasource=github-releases depName=crossplane/crossplane
         default: v2.5.0
       languages:
         description: Comma-separated languages used by embedded functions (for example 'go' or 'go,python')

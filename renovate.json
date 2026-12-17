@@ -2,5 +2,17 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/actions/setup-crossplane-project/action\\.yaml$/",
+        "/^\\.github/workflows/(snapshot-test|crossplane)\\.yaml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\s+default:[ \\t]*(?<currentValue>[^\\s#]+)"
+      ]
+    }
   ]
 }

@@ -7,6 +7,7 @@ on:
       crossplane_version:
         description: Crossplane CLI version
         type: string
+        # renovate: datasource=github-releases depName=crossplane/cli
         default: v2.5.0
       package-root:
         description: The directory that contains the package's crossplane.yaml file.
