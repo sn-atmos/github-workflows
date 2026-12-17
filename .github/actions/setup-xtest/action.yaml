@@ -3,7 +3,7 @@ description: Install and cache the xtest binary on the current runner, and adds 
 inputs:
   xtest_version:
     description: xtest version to install
-    default: v0.3.9
+    default: v0.3.11
 runs:
   using: composite
   steps:
